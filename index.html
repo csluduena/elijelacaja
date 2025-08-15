@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalchiChoice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: #FFD700;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: #0d4db5;
+            text-shadow: 
+                0 0 20px rgba(220, 39, 223, 0.415),
+                0 0 40px rgba(33, 232, 235, 0.655),
+                0 0 60px rgba(202, 65, 23, 0.352);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(95deg, #c403ff, #1fc313, #40baeb);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+            letter-spacing: -0.5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .box-container {
+            perspective: 1000px;
+            aspect-ratio: 1;
+        }
+
+        .box {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease;
+            cursor: pointer;
+        }
+
+        .box-front, .box-back, .box-top, .box-left, .box-right, .box-bottom {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 8px;
+        }
+
+        .box-front {
+            background: linear-gradient(145deg, #8B4513, #A0522D);
+            border: 3px solid #654321;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 2rem;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.3),
+                0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .box-back {
+            background: linear-gradient(145deg, #8B4513, #A0522D);
+            border: 3px solid #654321;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.3),
+                0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .box-top {
+            background: linear-gradient(145deg, #A0522D, #CD853F);
+            border: 3px solid #654321;
+            transform: rotateX(90deg) translateZ(50%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .box-bottom {
+            background: linear-gradient(145deg, #654321, #8B4513);
+            border: 3px solid #654321;
+            transform: rotateX(-90deg) translateZ(50%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        .box-left {
+            background: linear-gradient(145deg, #A0522D, #CD853F);
+            border: 3px solid #654321;
+            transform: rotateY(-90deg) translateZ(50%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .box-right {
+            background: linear-gradient(145deg, #A0522D, #CD853F);
+            border: 3px solid #654321;
+            transform: rotateY(90deg) translateZ(50%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .box-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .box-content img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .checkbox {
+            display: none;
+        }
+
+        .checkbox:checked + .box-container .box {
+            transform: rotateY(180deg);
+        }
+
+        .box-container:hover .box {
+            transform: translateY(-10px) rotateY(5deg);
+        }
+
+        .checkbox:checked + .box-container:hover .box {
+            transform: rotateY(180deg) translateY(-10px);
+        }
+
+        .reset-button {
+            background: linear-gradient(145deg, #000000, #333333);
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            margin-top: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .reset-button.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+        }
+
+        .reset-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            color: #000000;
+        }
+
+        .reset-button:active {
+            transform: translateY(0);
+        }
+
+        .disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .disabled .box {
+            cursor: not-allowed;
+        }
+
+        .disabled .box-front {
+            color: #666;
+        }
+
+        /* Efecto de mezclar */
+        .shuffle {
+            animation: shuffleEffect 0.0001s ease-in-out;
+        }
+
+        @keyframes shuffleEffect {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.5) rotate(-15deg); }
+            50% { transform: scale(0.3) rotate(45deg); }
+            75% { transform: scale(1.05) rotate(-30deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+
+            h1 {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .box-front {
+                font-size: 1.2rem;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+
+            .main-title {
+                font-size: 1.8rem;
+                letter-spacing: 1px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .box-front {
+                font-size: 1rem;
+                padding: 1rem;
+            }
+
+            .reset-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Accesibilidad */
+        .box-container:focus {
+            outline: 3px solid #FFD700;
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-title">SalchiChoice</div>
+        <h1>Salchi, elegí con sabiduría</h1>
+        
+        <div class="grid">
+            <!-- Caja 1 -->
+            <input type="radio" name="box-choice" id="box1" class="checkbox">
+            <label for="box1" class="box-container" tabindex="0" role="button" aria-label="Abrir caja 1">
+                <div class="box">
+                    <div class="box-front">
+                        <span>¿Será esta?</span>
+                    </div>
+                    <div class="box-back">
+                        <div class="box-content">
+                            <img src="./salchi.png" alt="Imagen de Salchi" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="box-top"></div>
+                    <div class="box-bottom"></div>
+                    <div class="box-left"></div>
+                    <div class="box-right"></div>
+                </div>
+            </label>
+
+            <!-- Caja 2 -->
+            <input type="radio" name="box-choice" id="box2" class="checkbox">
+            <label for="box2" class="box-container" tabindex="0" role="button" aria-label="Abrir caja 2">
+                <div class="box">
+                    <div class="box-front">
+                        <span>¿O tal vez esta?</span>
+                    </div>
+                    <div class="box-back">
+                        <div class="box-content">
+                            <img src="./salchi.png" alt="Imagen de Salchi" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="box-top"></div>
+                    <div class="box-bottom"></div>
+                    <div class="box-left"></div>
+                    <div class="box-right"></div>
+                </div>
+            </label>
+
+            <!-- Caja 3 -->
+            <input type="radio" name="box-choice" id="box3" class="checkbox">
+            <label for="box3" class="box-container" tabindex="0" role="button" aria-label="Abrir caja 3">
+                <div class="box">
+                    <div class="box-front">
+                        <span>¿O será esta?</span>
+                    </div>
+                    <div class="box-back">
+                        <div class="box-content">
+                            <img src="./salchi.png" alt="Imagen de Salchi" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="box-top"></div>
+                    <div class="box-bottom"></div>
+                    <div class="box-left"></div>
+                    <div class="box-right"></div>
+                </div>
+            </label>
+        </div>
+
+        <button class="reset-button" onclick="resetChoice()">Elegir de nuevo</button>
+    </div>
+
+    <script>
+        function resetChoice() {
+            // Efecto de mezclar en todas las cajas
+            document.querySelectorAll('.box-container').forEach(container => {
+                container.classList.add('shuffle');
+            });
+
+            // Remover efecto después de la animación
+            setTimeout(() => {
+                document.querySelectorAll('.box-container').forEach(container => {
+                    container.classList.remove('shuffle');
+                });
+            }, 800);
+
+            // Desmarcar todos los radio buttons
+            document.querySelectorAll('input[name="box-choice"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Habilitar todas las cajas
+            document.querySelectorAll('.box-container').forEach(container => {
+                container.classList.remove('disabled');
+            });
+
+            // Ocultar el botón
+            document.querySelector('.reset-button').classList.remove('show');
+        }
+
+        // Deshabilitar las cajas no elegidas cuando se selecciona una
+        document.querySelectorAll('input[name="box-choice"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    // Deshabilitar todas las cajas excepto la seleccionada
+                    document.querySelectorAll('.box-container').forEach(container => {
+                        if (container.getAttribute('for') !== this.id) {
+                            container.classList.add('disabled');
+                        }
+                    });
+
+                    // Mostrar el botón después de un pequeño delay
+                    setTimeout(() => {
+                        document.querySelector('.reset-button').classList.add('show');
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
